@@ -55,15 +55,32 @@ Six pre-processed CSV files covering **2018 Q1 – 2022 Q4** at state and distri
 - Brand-level user data is available only till **2022 Q1**.
 - District names are shown with their state (e.g. *Aurangabad, Bihar* vs *Aurangabad, Maharashtra*) to avoid merging districts that share a name.
 
+## 🔄 Data Pipeline (Python + SQL)
+1. **Extraction (Python):** `data_extraction.py` reads the PhonePe Pulse JSON files from the official GitHub repository and creates 6 CSV files (aggregated, map and top - transactions and users).
+2. **Storage (SQL):** `load_to_sql.py` loads the CSVs into a SQLite database using the table definitions in `schema.sql`, then runs KPI queries: total value, average transaction value, YoY growth, top states, top districts and registered users.
+3. **Visualisation (Tableau):** The dashboard is built in Tableau Public, used instead of Streamlit.
+
+![SQL output](sql_output.png.png)
+
+### How to run
+    pip install pandas
+    python data_extraction.py pulse/data
+    python load_to_sql.py
+
+**Data note:** The scripts were run on PhonePe Pulse commit `d844626` (Aug 2026), the last version with transaction amounts. In September 2026 PhonePe restructured the repository (amount field removed, past figures restated), so these numbers differ slightly from the earlier 2018–2022 release used in the Tableau dashboard.
+
 ## 📁 Repository Contents
 ```
-├── PhonePe_Pulse_Dashboard.twbx   # Tableau packaged workbook
-├── dashboard.png                  # Dashboard image
+├── PhonePe Pulse Dashboard.twbx   # Tableau packaged workbook
+├── dashboard.png.png              # Dashboard image
+├── data_extraction.py             # Python: JSON → CSV extraction
+├── load_to_sql.py                 # Python: CSV → SQLite + KPI queries
+├── schema.sql                     # SQL table definitions and KPI queries
+├── sql_output.png.png             # Output of the SQL KPI queries
 └── README.md
 ```
-
 ## 🧰 Tools
-Tableau Public · CSV data from PhonePe Pulse
+Python (pandas) · SQL (SQLite) · Tableau Public · PhonePe Pulse data
 
 ## 👤 Author
 **Anjali Nair**
